@@ -1,0 +1,117 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: theme("colors.ink");
+  color: theme("colors.text");
+  font-family: theme("fontFamily.sans");
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: theme("colors.line");
+  border-radius: 999px;
+  border: 2px solid theme("colors.ink");
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2
+           text-sm font-medium transition-colors disabled:opacity-50
+           disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-ink hover:bg-[#6BAFEC];
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-surface-2 text-text hover:border-brand/60;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .label {
+    @apply text-xs font-semibold uppercase tracking-wider text-faint;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm
+           text-text placeholder:text-faint focus:border-brand/70
+           focus:outline-none;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs
+           font-semibold;
+  }
+}
+
+/* impact pills */
+.impact-high {
+  background: rgba(245, 166, 35, 0.16);
+  color: theme("colors.gain");
+}
+.impact-medium {
+  background: rgba(76, 155, 232, 0.16);
+  color: theme("colors.brand");
+}
+.impact-low {
+  background: rgba(133, 151, 169, 0.16);
+  color: theme("colors.muted");
+}
+
+/* diff rows */
+.diff-row {
+  display: grid;
+  grid-template-columns: 48px 48px 1fr;
+  font-family: theme("fontFamily.mono");
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.diff-gutter {
+  text-align: right;
+  padding-right: 12px;
+  color: theme("colors.faint");
+  user-select: none;
+}
+.diff-add {
+  background: theme("colors.add-bg");
+}
+.diff-remove {
+  background: theme("colors.remove-bg");
+}
+.diff-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding-left: 8px;
+}
+.diff-add .diff-text::before {
+  content: "+";
+  color: theme("colors.add");
+  margin-right: 8px;
+}
+.diff-remove .diff-text::before {
+  content: "-";
+  color: theme("colors.remove");
+  margin-right: 8px;
+}
+.diff-context .diff-text::before {
+  content: " ";
+  margin-right: 8px;
+}

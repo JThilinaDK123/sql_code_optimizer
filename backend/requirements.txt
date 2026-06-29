@@ -1,0 +1,15 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+sqlalchemy[asyncio]==2.0.36
+aiosqlite==0.20.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+groq==0.13.1
+sqlparse==0.5.3
+sqlglot>=25.0.0
+fastembed==0.5.1
+numpy==1.26.4
+python-multipart==0.0.20
+
+# --- Optional: only needed if you point DATABASE_URL at PostgreSQL ---
+# asyncpg==0.30.0
